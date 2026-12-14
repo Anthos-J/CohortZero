@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+python-dotenv
+pandas
+numpy
+scikit-learn
+xgboost
+joblib
+sentence-transformers
+transformers
+torch
+pillow
+google-genai
+httpx
