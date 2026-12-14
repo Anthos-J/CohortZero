@@ -42,17 +42,20 @@
 
 ## Quick Start (Docker Compose)
 
-1. **Configure Environment Variables:**
+1. **Clone & Configure Environment Variables (Optional):**
    ```bash
+   git clone https://github.com/Anthos-J/CohortZero.git
+   cd CohortZero
    cp .env.example backend/.env
    ```
    Open `backend/.env` and optionally add your `GEMINI_API_KEY` and `GROQ_API_KEY`.
-   *(If API keys are omitted, CohortZero automatically runs in **Local ML Mode** while executing all XGBoost, CLIP, and MiniLM SSR brains locally.)*
+   *(Even if `backend/.env` is skipped or API keys are omitted, CohortZero automatically boots in **Local ML Mode** while executing all XGBoost, CLIP, and MiniLM SSR brains locally.)*
 
 2. **Start Services:**
    ```bash
    docker compose up --build
    ```
+   > **First-Run Note:** The SQLite database (`backend/data/synthmarket.db`) and tables are created automatically on startup. Your first simulation also downloads `all-MiniLM-L6-v2` and `CLIP ViT-B/32` weights once into the persistent `hf_cache` Docker volume.
 
 3. **Open CohortZero:**
    - Web App & Studio: `http://localhost:3000`

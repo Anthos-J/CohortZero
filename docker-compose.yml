@@ -6,7 +6,8 @@ services:
     ports:
       - "8000:8000"
     env_file:
-      - ./backend/.env
+      - path: ./backend/.env
+        required: false
     environment:
       ML_MODELS_DIR: /app/Ml_models
       DATABASE_PATH: /app/data/synthmarket.db
@@ -17,7 +18,7 @@ services:
       - ./backend/app:/app/app
       - ./Ml_models:/app/Ml_models:ro
       - ./backend/uploads:/app/uploads
-      - ./backend/synthmarket.db:/app/data/synthmarket.db
+      - ./backend/data:/app/data
       - hf_cache:/cache/huggingface
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8000/api/health || exit 1"]
